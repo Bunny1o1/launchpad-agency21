@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle, Clock, Target, Zap } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -26,56 +26,62 @@ const includes = [
   "The right engagement for you, with no pressure to buy",
 ];
 
+const SERVICE_TITLES: Record<string, string> = {
+  audit: "Lifecycle Audit Call",
+  build: "AI Growth Build Call",
+  retainer: "Growth Retainer Call",
+  workshop: "Team Workshop Call",
+};
+
+/** Reads ?service= in the browser only, so the rest of the page renders on the server. */
+function ServiceNote() {
+  const service = useSearchParams().get("service");
+  const title = service ? SERVICE_TITLES[service] : undefined;
+  if (!title) return null;
+  return (
+    <p className="mt-4 text-sm font-semibold text-accent">You are booking: {title}</p>
+  );
+}
+
+function ServiceEmailLink() {
+  const service = useSearchParams().get("service");
+  const title = (service && SERVICE_TITLES[service]) || "Free Lifecycle Call";
+  const [href, setHref] = useState<string | null>(null);
+  useEffect(() => {
+    setHref(
+      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Saasible: ${title}`)}&body=${encodeURIComponent(
+        "Hi Vinod,\n\nI would like to book a call.\n\nBrand and website:\nCountry or market:\nWhat I want help with:\nBest times for a call (with time zone):\n"
+      )}`
+    );
+  }, [title]);
+  if (!href) return <span className="font-semibold text-accent">email me</span>;
+  return (
+    <a href={href} className="font-semibold text-accent hover:underline">
+      email me
+    </a>
+  );
+}
+
 function BookingContent() {
-  const searchParams = useSearchParams();
-  const serviceParam = searchParams.get("service");
-
-  let title = "Free Lifecycle Call";
-  if (serviceParam === "audit") title = "Lifecycle Audit Call";
-  if (serviceParam === "build") title = "AI Growth Build Call";
-  if (serviceParam === "retainer") title = "Growth Retainer Call";
-  if (serviceParam === "workshop") title = "Team Workshop Call";
-
-  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `Saasible: ${title}`
-  )}&body=${encodeURIComponent(
-    "Hi Vinod,\n\nI would like to book a call.\n\nBrand and website:\nCountry or market:\nWhat I want help with:\nBest times for a call (with time zone):\n"
-  )}`;
-
   return (
     <>
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-surface border-b border-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/[0.03] via-transparent to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 relative text-center">
-          <motion.span
-            className="text-xs font-semibold uppercase tracking-widest text-accent mb-4 block"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={0}
-          >
+          <span className="animate-fade-in-up text-xs font-semibold uppercase tracking-widest text-accent mb-4 block">
             Free 30-Minute Call
-          </motion.span>
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={1}
-          >
-            Book a <span className="text-accent">{title}</span>
-          </motion.h1>
-          <motion.p
-            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={2}
-          >
+          </span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6">
+            Book a Free 30-Minute <span className="text-accent">Lifecycle Call</span>
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             A focused call where we look at your funnel, find where customers drop
             off, and map out the AI agents and lifecycle journeys that fix it.
-          </motion.p>
+          </p>
+          <Suspense fallback={null}>
+            <ServiceNote />
+          </Suspense>
         </div>
       </section>
 
@@ -162,9 +168,9 @@ function BookingContent() {
                   message on WhatsApp
                 </a>
                 {" · "}
-                <a href={mailto} className="font-semibold text-accent hover:underline">
-                  email me
-                </a>
+                <Suspense fallback={<span className="font-semibold text-accent">email me</span>}>
+                  <ServiceEmailLink />
+                </Suspense>
               </p>
 
             </motion.div>
@@ -210,15 +216,5 @@ function BookingContent() {
 }
 
 export default function BookPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="animate-pulse-soft text-accent">Loading...</div>
-        </div>
-      }
-    >
-      <BookingContent />
-    </Suspense>
-  );
+  return <BookingContent />;
 }

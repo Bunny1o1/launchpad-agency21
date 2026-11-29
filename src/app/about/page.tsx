@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { FileText, Calendar } from "lucide-react";
+import { FileText, Calendar, Linkedin } from "lucide-react";
+import { AuthorBio, LINKEDIN_URL } from "@/components/author-bio";
 
 const fade = {
   hidden: { opacity: 0, y: 20 },
@@ -19,24 +20,12 @@ export default function AboutPage() {
       <section className="relative pt-32 pb-20 overflow-hidden bg-surface border-b border-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/[0.03] via-transparent to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 relative text-center">
-          <motion.span
-            className="text-xs font-semibold uppercase tracking-widest text-accent mb-4 block"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={0}
-          >
+          <span className="animate-fade-in-up text-xs font-semibold uppercase tracking-widest text-accent mb-4 block">
             About Saasible
-          </motion.span>
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={1}
-          >
+          </span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6">
             The founder behind <span className="text-accent">Saasible</span>
-          </motion.h1>
+          </h1>
         </div>
       </section>
 
@@ -70,6 +59,9 @@ export default function AboutPage() {
                   <a href="https://vinod820.substack.com/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border bg-surface hover:border-accent hover:text-accent transition-colors text-sm font-medium">
                     <FileText size={18} /> Substack
                   </a>
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-3 rounded-lg border border-border bg-surface hover:border-accent hover:text-accent transition-colors text-sm font-medium">
+                    <Linkedin size={18} /> LinkedIn
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -97,6 +89,7 @@ export default function AboutPage() {
                   If that sounds like your business, <Link href="/book" className="text-accent hover:underline">book a call</Link> and we will look at where customers drop after the first purchase.
                 </p>
               </div>
+              <AuthorBio showBookLink={false} />
             </motion.div>
 
           </div>

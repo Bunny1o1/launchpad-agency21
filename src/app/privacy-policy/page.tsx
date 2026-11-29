@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EmailLink } from "@/components/email-link";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
       <p>
         Saasible is an AI growth agency founded by Vinod Yadav, based in Bengaluru, India.
         This policy covers saasible.in. For any privacy question, email{" "}
-        <span className="text-foreground select-all">yuvinod@gmail.com</span>.
+        <EmailLink className="text-foreground underline underline-offset-4" placeholder="our email address" />.
       </p>
     ),
   },
@@ -85,7 +86,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
       <p>
         You can ask to see, correct or delete the details you sent us at any
         time. Email{" "}
-        <span className="text-foreground select-all">yuvinod@gmail.com</span>{" "}
+        <EmailLink className="text-foreground underline underline-offset-4" placeholder="our email address" />{" "}
         and we will act on it.
       </p>
     ),

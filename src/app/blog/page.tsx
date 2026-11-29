@@ -1,14 +1,16 @@
 import { getAllPosts } from "@/lib/blog";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/json-ld";
 import { ArrowUpRight, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Blog — Conversational AI & Messaging Growth",
   description:
     "Practical essays, frameworks, and lessons from managing enterprise WhatsApp Business, RCS, and conversational AI channels at scale.",
+  alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog — Vinod Yadav",
+    title: "Blog: Conversational AI & Messaging Growth | Saasible",
     description:
       "Practical essays on conversational AI, messaging strategy, and enterprise growth.",
   },
@@ -19,6 +21,7 @@ export default function BlogPage() {
 
   return (
     <>
+      <Breadcrumbs trail={[{ name: "Blog", path: "/blog" }]} />
       <section className="relative pt-32 pb-20 overflow-hidden bg-surface border-b border-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/[0.03] via-transparent to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 relative text-center">

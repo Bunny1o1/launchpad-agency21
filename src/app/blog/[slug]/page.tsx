@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsletterSubscribe, NEWSLETTER_NAME } from "@/components/newsletter-subscribe";
 import { ArrowLeft, Clock, Tag } from "lucide-react";
+import { JsonLd, Breadcrumbs, FOUNDER } from "@/components/json-ld";
+import { AuthorBio } from "@/components/author-bio";
 
 type Props = { params: { slug: string } };
 
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author ?? "Vinod Yadav"],
       tags: post.tags,
     },
@@ -48,35 +51,35 @@ export default function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(params.slug);
   if (!post) notFound();
 
-  // JSON-LD structured data for AEO/GEO
+  const url = `https://saasible.in/blog/${post.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.excerpt,
-    author: {
-      "@type": "Person",
-      name: "Vinod Yadav",
-      url: "https://saasible.in/about",
-    },
+    description: post.metaDescription ?? post.excerpt,
+    author: FOUNDER,
     publisher: {
-      "@type": "Person",
-      name: "Vinod Yadav",
+      "@type": "Organization",
+      name: "Saasible",
+      url: "https://saasible.in",
+      logo: { "@type": "ImageObject", url: "https://saasible.in/opengraph-image" },
     },
+    image: "https://saasible.in/opengraph-image",
     datePublished: post.date,
-    url: `https://saasible.in/blog/${post.slug}`,
+    dateModified: post.updated ?? post.date,
+    url,
     keywords: post.tags?.join(", "),
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://saasible.in/blog/${post.slug}`,
-    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        trail={[
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
       />
 
       <article className="pt-32 pb-24">
@@ -159,28 +162,7 @@ export default function BlogPostPage({ params }: Props) {
             </div>
           )}
 
-          {/* Author box */}
-          <div className="mt-12 p-8 rounded-2xl border border-border bg-card flex flex-col sm:flex-row gap-6 items-start">
-            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-surface to-border border border-border flex items-center justify-center text-lg font-bold text-muted-foreground shrink-0">
-              VY
-            </div>
-            <div>
-              <div className="font-bold mb-1">Vinod Yadav</div>
-              <div className="text-sm text-accent mb-3">Founder, Saasible</div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Founder of Saasible, an AI growth agency helping consumer
-                brands build AI-led customer lifecycles.
-              </p>
-              <div className="flex gap-4 mt-4">
-                <Link
-                  href="/book"
-                  className="text-xs font-semibold text-accent hover:underline"
-                >
-                  Book a Free Call ↗
-                </Link>
-              </div>
-            </div>
-          </div>
+          <AuthorBio />
         </div>
       </article>
     </>
