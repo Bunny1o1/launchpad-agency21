@@ -63,7 +63,7 @@ const caseStudies: CaseStudy[] = [
     client: "Edlerhub, on behalf of UiPath",
     role: "Growth Marketing Consultant",
     year: "2026",
-    statusLine: "Campaign in progress; results pending verification.",
+    statusLine: "October 2026 flight; verified results below.",
     challenge: [
       "The campaign aimed to attract students worldwide to Automate Campus Quest, a free student challenge requiring participants to build and submit a workflow by 31 October 2026.",
       "It had a fixed deadline, a constrained budget, and an international audience requirement that excluded India.",
@@ -120,16 +120,17 @@ const caseStudies: CaseStudy[] = [
       "Signup conversion tracking via Meta Pixel (planned, subject to landing-page access)",
     ],
     outcomes: {
-      statusText: "Campaign in progress — performance results pending.",
-      // Fill each value only with verified figures. Leave null until then.
+      statusText:
+        "October 2026 flight. Figures from Meta Ads Manager and LinkedIn Campaign Manager, reported 24 Nov 2026. Africa-targeted leads came in 4.4x cheaper than international, and budget moved to the best-performing ad set.",
+      // Verified from the Meta & LinkedIn Ads Performance Report (24 Nov 2026).
       metrics: [
-        { label: "Total registrations", value: null },
-        { label: "Cost per registration", value: null },
-        { label: "Cost per landing-page view", value: null },
-        { label: "Landing-page-to-registration conversion rate", value: null },
-        { label: "Countries reached", value: null },
-        { label: "University and community outreach responses", value: null },
-        { label: "Budget allocated and spent", value: null },
+        { label: "Website leads (registrations) from Meta lead campaigns", value: "383" },
+        { label: "Blended cost per registration (best: ₹23.02, Africa)", value: "₹48.27" },
+        { label: "Blended click-to-lead rate (best: 9.1%, Africa)", value: "6.0%" },
+        { label: "Cost per landing-page view on the best traffic campaigns", value: "₹0.67–0.74" },
+        { label: "Landing-page views and link clicks on Meta, plus 893 LinkedIn clicks at $0.12", value: "5,174" },
+        { label: "Impressions across Meta (291,207) and LinkedIn (85,246)", value: "376,453" },
+        { label: "Budget spent: ₹23,537 on Meta + $106 on LinkedIn", value: "≈ ₹32,500" },
       ],
     },
     learning:

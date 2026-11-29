@@ -56,7 +56,7 @@ export function Footer() {
             <p className="text-[15px] text-muted-foreground leading-relaxed max-w-xs">
               AI agents for the work, human experience for the strategy. CRM
               lifecycle, lead generation and AI agents for consumer brands
-              worldwide. Founded by Ankit Yadav.
+              worldwide. Founded by Vinod Yadav.
             </p>
           </div>
 

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Saasible",
   },
   description:
-    "Saasible builds AI agents and CRM lifecycle systems for consumer brands worldwide. Lead generation, WhatsApp, SMS, RCS, email and voice AI, founded by Ankit Yadav.",
+    "Saasible builds AI agents and CRM lifecycle systems for consumer brands worldwide. Lead generation, WhatsApp, SMS, RCS, email and voice AI, founded by Vinod Yadav.",
   keywords: [
     "AI growth agency",
     "AI agency for consumer brands",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "voice AI agent for business",
     "SMS and email lifecycle marketing",
   ],
-  authors: [{ name: "Ankit Yadav", url: "https://saasible.in" }],
+  authors: [{ name: "Vinod Yadav", url: "https://saasible.in" }],
   metadataBase: new URL("https://saasible.in"),
   // No site-wide canonical: a shared one told Google every page was a copy of the homepage.
   // Pages that need an explicit canonical set it in their own metadata.
@@ -55,14 +55,14 @@ export const metadata: Metadata = {
     url: "https://saasible.in",
     title: "Saasible | AI Growth Agency for Consumer Brands",
     description:
-      "Saasible builds AI agents and CRM lifecycle systems for consumer brands worldwide. Lead generation, WhatsApp, SMS, RCS, email and voice AI, founded by Ankit Yadav.",
+      "Saasible builds AI agents and CRM lifecycle systems for consumer brands worldwide. Lead generation, WhatsApp, SMS, RCS, email and voice AI, founded by Vinod Yadav.",
     siteName: "Saasible",
   },
   twitter: {
     card: "summary_large_image",
     title: "Saasible | AI Growth Agency for Consumer Brands",
     description:
-      "Saasible builds AI agents and CRM lifecycle systems for consumer brands worldwide. Lead generation, WhatsApp, SMS, RCS, email and voice AI, founded by Ankit Yadav.",
+      "Saasible builds AI agents and CRM lifecycle systems for consumer brands worldwide. Lead generation, WhatsApp, SMS, RCS, email and voice AI, founded by Vinod Yadav.",
   },
   robots: {
     index: true,
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ankit Yadav",
+  name: "Vinod Yadav",
   jobTitle: "Founder, Saasible",
   description:
     "Founder of Saasible, an AI growth agency for consumer brands.",
@@ -108,7 +108,7 @@ const serviceSchema = {
   description:
     "AI growth agency for consumer brands. AI agents, CRM lifecycle journeys and lead generation across WhatsApp, SMS, RCS, email and voice, with human consulting on strategy.",
   url: "https://saasible.in",
-  provider: { "@type": "Person", name: "Ankit Yadav" },
+  provider: { "@type": "Person", name: "Vinod Yadav" },
   areaServed: "Worldwide",
   serviceType: [
     "CRM Lifecycle Marketing",
