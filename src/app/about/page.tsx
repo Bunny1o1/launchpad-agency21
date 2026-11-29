@@ -53,12 +53,12 @@ export default function AboutPage() {
               viewport={{ once: true }}
             >
               <div className="w-48 h-48 rounded-2xl bg-gradient-to-br from-surface to-border border border-border flex items-center justify-center text-4xl font-bold text-muted-foreground mx-auto md:mx-0 shadow-lg">
-                AY
+                VY
               </div>
               
               <div className="space-y-4">
                 <div className="text-center md:text-left">
-                  <h2 className="text-2xl font-bold">Ankit Yadav</h2>
+                  <h2 className="text-2xl font-bold">Vinod Yadav</h2>
                   <p className="text-sm text-accent font-medium">Founder, Saasible</p>
                   <p className="text-muted-foreground text-sm">Bangalore, India · Working with brands worldwide</p>
                 </div>
@@ -85,7 +85,7 @@ export default function AboutPage() {
             >
               <div className="prose prose-p:text-muted-foreground prose-p:leading-relaxed">
                 <p className="text-xl text-foreground font-medium mb-8">
-                  Ankit Yadav is the founder of Saasible, an AI growth agency for consumer brands.
+                  Vinod Yadav is the founder of Saasible, an AI growth agency for consumer brands.
                 </p>
                 <p>
                   Saasible pairs AI agents for the work with human experience for the strategy. We design CRM lifecycle journeys, lead generation systems and AI agents across WhatsApp, SMS, RCS, email and voice.

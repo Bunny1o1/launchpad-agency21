@@ -1,4 +1,4 @@
-# Saasible — AI Growth Agency (founded by Ankit Yadav)
+# Saasible — AI Growth Agency (founded by Vinod Yadav)
 
 Personal consulting website built with **Next.js 14 (App Router)**, **Tailwind CSS**, and **Framer Motion**.
 

@@ -26,14 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Canonical always points at saasible.in, including for issues that are
     // also sent from Substack, so search credit goes to this site.
     alternates: { canonical: url },
-    authors: [{ name: post.author ?? "Ankit Yadav" }],
+    authors: [{ name: post.author ?? "Vinod Yadav" }],
     openGraph: {
       title: post.seoTitle ?? post.title,
       description,
       url,
       type: "article",
       publishedTime: post.date,
-      authors: [post.author ?? "Ankit Yadav"],
+      authors: [post.author ?? "Vinod Yadav"],
       tags: post.tags,
     },
     twitter: {
@@ -56,12 +56,12 @@ export default function BlogPostPage({ params }: Props) {
     description: post.excerpt,
     author: {
       "@type": "Person",
-      name: "Ankit Yadav",
+      name: "Vinod Yadav",
       url: "https://saasible.in/about",
     },
     publisher: {
       "@type": "Person",
-      name: "Ankit Yadav",
+      name: "Vinod Yadav",
     },
     datePublished: post.date,
     url: `https://saasible.in/blog/${post.slug}`,
@@ -162,10 +162,10 @@ export default function BlogPostPage({ params }: Props) {
           {/* Author box */}
           <div className="mt-12 p-8 rounded-2xl border border-border bg-card flex flex-col sm:flex-row gap-6 items-start">
             <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-surface to-border border border-border flex items-center justify-center text-lg font-bold text-muted-foreground shrink-0">
-              AY
+              VY
             </div>
             <div>
-              <div className="font-bold mb-1">Ankit Yadav</div>
+              <div className="font-bold mb-1">Vinod Yadav</div>
               <div className="text-sm text-accent mb-3">Founder, Saasible</div>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Founder of Saasible, an AI growth agency helping consumer

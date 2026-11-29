@@ -278,10 +278,11 @@ export function TemplateChecker() {
 
         {/* The one call to action */}
         <div className="mt-6 rounded-lg border border-border bg-surface p-5 sm:p-6">
-          <p className="font-semibold">Approved templates are step one. Pipeline is the goal.</p>
+          <p className="font-semibold">Approved templates are step one. Repeat customers are the goal.</p>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            Saasible is a GTM agency for B2B SaaS founders in India. We build the full WhatsApp and Voice AI
-            outbound system: ICP, sequences, templates and launch, in 30 days.
+            Saasible is an AI growth agency for consumer brands. We build AI agents and CRM lifecycle journeys
+            on WhatsApp, SMS, RCS, email and voice that turn clicks into buyers and buyers into repeat customers,
+            running in 30 days.
           </p>
           <Link
             href="/book"
