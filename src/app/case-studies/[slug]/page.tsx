@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Info, CircleDashed } from "lucide-react";
@@ -15,8 +16,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const cs = getCaseStudy(params.slug);
   if (!cs) return {};
   return {
-    title: cs.title,
+    title: cs.seoTitle ? { absolute: cs.seoTitle } : cs.title,
     description: cs.summary,
+    alternates: { canonical: `/case-studies/${cs.slug}` },
     // Unapproved or illustrative pages stay out of search results.
     robots: cs.illustrative || !cs.client ? { index: false, follow: true } : undefined,
   };
@@ -61,6 +63,12 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
   return (
     <article>
+      <Breadcrumbs
+        trail={[
+          { name: "Portfolio", path: "/case-studies" },
+          { name: cs.title, path: `/case-studies/${cs.slug}` },
+        ]}
+      />
       {/* ===== HEADER ===== */}
       <header className="relative pt-36 pb-16 border-b border-border overflow-hidden">
         <div className="absolute -top-40 -right-40 w-[36rem] h-[36rem] rounded-full bg-secondary/10 blur-[140px] pointer-events-none" />

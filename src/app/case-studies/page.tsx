@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/json-ld";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getCaseStudies } from "@/lib/portfolio";
 import { PortfolioGrid } from "@/components/portfolio-card";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: { absolute: "Portfolio & Growth Case Studies | Saasible" },
+  alternates: { canonical: "/case-studies" },
   description:
     "How Saasible founder Vinod Yadav approaches growth strategy, paid acquisition, customer engagement and experimentation, with real projects and clearly labelled methodology examples.",
 };
@@ -15,6 +17,7 @@ export default function PortfolioPage() {
 
   return (
     <>
+      <Breadcrumbs trail={[{ name: "Portfolio", path: "/case-studies" }]} />
       {/* ===== EDITORIAL HERO ===== */}
       <section className="relative pt-36 pb-20 border-b border-border overflow-hidden">
         <div className="absolute -top-40 -right-40 w-[40rem] h-[40rem] rounded-full bg-secondary/10 blur-[140px] pointer-events-none" />

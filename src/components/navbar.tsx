@@ -36,7 +36,7 @@ export function Navbar() {
               href="/whatsapp-template-rejection-checker"
               className="underline underline-offset-4 hover:opacity-80"
             >
-              Try it →
+              Try the Template Checker →
             </Link>
             <button
               onClick={() => setShowBar(false)}

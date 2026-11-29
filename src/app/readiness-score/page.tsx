@@ -71,34 +71,27 @@ export default function ReadinessScorePage() {
       <section className="relative pt-32 pb-20 overflow-hidden bg-surface border-b border-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/[0.03] via-transparent to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 relative text-center">
-          <motion.span
-            className="text-xs font-semibold uppercase tracking-widest text-accent mb-4 block"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={0}
-          >
+          <span className="animate-fade-in-up text-xs font-semibold uppercase tracking-widest text-accent mb-4 block">
             Free Assessment
-          </motion.span>
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={1}
-          >
+          </span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6">
             WhatsApp & Messaging <span className="text-accent">Readiness Score</span>
-          </motion.h1>
-          <motion.p
-            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={2}
-          >
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Answer 10 quick questions to see how mature your messaging strategy
             is — and where the biggest growth opportunities are hiding.
-          </motion.p>
+          </p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Want the full method behind the score? See how to{" "}
+            <Link href="/blog/how-to-calculate-whatsapp-business-roi" className="text-foreground underline underline-offset-4 hover:opacity-80">
+              calculate WhatsApp Business ROI
+            </Link>{" "}
+            and how to build an{" "}
+            <Link href="/blog/messaging-health-score-framework" className="text-foreground underline underline-offset-4 hover:opacity-80">
+              enterprise messaging health score
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WHATSAPP_URL } from "@/lib/booking";
+import { EmailLink } from "@/components/email-link";
 
 type FooterLink = {
   label: string;
@@ -32,7 +33,6 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Book a call", href: "/book" },
       { label: "WhatsApp", href: WHATSAPP_URL, external: true },
-      { label: "Email", href: "mailto:yuvinod@gmail.com", external: true },
     ],
   },
 ];
@@ -62,9 +62,9 @@ export function Footer() {
 
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h4 className="font-display italic text-[22px] font-normal tracking-normal mb-4">
+              <p className="font-display italic text-[22px] font-normal tracking-normal mb-4">
                 {col.title}
-              </h4>
+              </p>
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
@@ -84,6 +84,11 @@ export function Footer() {
                     )}
                   </li>
                 ))}
+                {col.title === "Get in touch" && (
+                  <li>
+                    <EmailLink label="Email" placeholder="Email" className={linkClass} />
+                  </li>
+                )}
               </ul>
             </div>
           ))}

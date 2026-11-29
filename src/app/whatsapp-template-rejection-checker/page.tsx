@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/json-ld";
+import Link from "next/link";
 import { TemplateChecker } from "@/components/template-checker";
 
 const URL = "https://saasible.in/whatsapp-template-rejection-checker";
@@ -99,6 +101,9 @@ export default function WhatsAppTemplateCheckerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
+      <Breadcrumbs
+        trail={[{ name: "WhatsApp Template Rejection Checker", path: "/whatsapp-template-rejection-checker" }]}
+      />
 
       <section className="border-b border-border bg-surface pt-28 pb-10 sm:pt-32 sm:pb-12">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -139,6 +144,13 @@ export default function WhatsAppTemplateCheckerPage() {
       <section className="border-t border-border py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="text-2xl font-bold sm:text-3xl">Common questions</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            An approved template is only the start. If your sends still feel like broadcasts, read{" "}
+            <Link href="/blog/why-brands-fail-at-whatsapp" className="text-foreground underline underline-offset-4 hover:opacity-80">
+              why brands fail at WhatsApp Business
+            </Link>
+            .
+          </p>
           <div className="mt-6 divide-y divide-border border-y border-border">
             {faqs.map((f) => (
               <div key={f.q} className="py-5">

@@ -19,6 +19,8 @@ export type Post = {
   seoTitle?: string;
   /** Meta description for search results. Falls back to the excerpt. */
   metaDescription?: string;
+  /** Last substantive update (YYYY-MM-DD). Falls back to date. */
+  updated?: string;
   /** Set on newsletter issues mirrored from Substack (Revenue After The Sale). */
   newsletterIssue?: number;
 };
@@ -48,6 +50,7 @@ export function getAllPosts(): Post[] {
         seoTitle: data.seoTitle,
         metaDescription: data.metaDescription,
         newsletterIssue: data.newsletterIssue,
+        updated: data.updated,
       } as Post;
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1)); // newest first
@@ -74,5 +77,6 @@ export function getPostBySlug(slug: string): Post | null {
     seoTitle: data.seoTitle,
     metaDescription: data.metaDescription,
     newsletterIssue: data.newsletterIssue,
+    updated: data.updated,
   };
 }

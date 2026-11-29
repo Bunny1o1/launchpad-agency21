@@ -12,18 +12,26 @@ import { LeadWidget } from "@/components/lead-widget";
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
 });
 
+// Headlines are set very large (up to 104px), so a late swap from the fallback
+// serif reflows the whole page (desktop CLS was 0.735). "optional" keeps the
+// fallback if the font is not ready within ~100ms instead of swapping later.
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-display",
+  display: "optional",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -81,7 +89,8 @@ const personSchema = {
   jobTitle: "Founder, Saasible",
   description:
     "Founder of Saasible, an AI growth agency for consumer brands.",
-  url: "https://saasible.in",
+  url: "https://saasible.in/about",
+  sameAs: ["https://www.linkedin.com/in/yuvinod/", "https://vinod820.substack.com/"],
   knowsAbout: [
     "WhatsApp Business API",
     "Conversational AI",
@@ -99,24 +108,6 @@ const personSchema = {
     name: "Saasible",
     url: "https://saasible.in",
   },
-};
-
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Saasible",
-  description:
-    "AI growth agency for consumer brands. AI agents, CRM lifecycle journeys and lead generation across WhatsApp, SMS, RCS, email and voice, with human consulting on strategy.",
-  url: "https://saasible.in",
-  provider: { "@type": "Person", name: "Vinod Yadav" },
-  areaServed: "Worldwide",
-  serviceType: [
-    "CRM Lifecycle Marketing",
-    "Lead Generation",
-    "AI Agent Development",
-    "WhatsApp and SMS Marketing",
-    "Customer Retention Consulting",
-  ],
 };
 
 export default function RootLayout({
@@ -142,9 +133,9 @@ export default function RootLayout({
       {/* Google Ads Conversion Tag */}
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=AW-17421464447"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
-      <Script id="google-ads" strategy="afterInteractive">
+      <Script id="google-ads" strategy="lazyOnload">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -158,7 +149,7 @@ export default function RootLayout({
         src="https://datafa.st/js/script.js"
         data-website-id="dfid_Cyet9KSRTG1cTeIEHUWcN"
         data-domain="saasible.in"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
 
       <body
@@ -167,10 +158,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
         />
         <Navbar />
         <SmoothScroll>

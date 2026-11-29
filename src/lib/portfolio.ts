@@ -19,6 +19,8 @@ export type Metric = {
 export type CaseStudy = {
   slug: string;
   title: string;
+  /** Full <title> for search results. Falls back to "title | Saasible". */
+  seoTitle?: string;
   summary: string;
   category: Category;
   statuses: StatusLabel[];
@@ -55,6 +57,7 @@ const caseStudies: CaseStudy[] = [
   {
     slug: "uipath-automate-campus-quest",
     title: "UiPath Automate Campus Quest: Student Growth Campaign",
+    seoTitle: "UiPath Campus Quest: Growth Case Study | Saasible",
     summary:
       "Driving international student awareness and qualified traffic for a free automation challenge with a fixed deadline and a constrained budget.",
     category: "Paid Acquisition",

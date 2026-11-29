@@ -1,16 +1,50 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Check, ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/reveal";
+import { JsonLd, Breadcrumbs } from "@/components/json-ld";
 
-const fade = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.1, ease: "easeOut" as const },
-  }),
+export const metadata: Metadata = {
+  title: { absolute: "AI Growth & Lifecycle Marketing Pricing | Saasible" },
+  description:
+    "Three ways to work with Saasible: a $400 Lifecycle Audit, a 30-day AI Growth Build from $2,500, or a Growth Retainer from $1,500/month. INR pricing available.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "AI Growth & Lifecycle Marketing Pricing | Saasible",
+    description:
+      "Three ways to work with Saasible: a $400 Lifecycle Audit, a 30-day AI Growth Build from $2,500, or a Growth Retainer from $1,500/month.",
+    url: "https://saasible.in/services",
+  },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "AI Growth & CRM Lifecycle Marketing",
+  provider: { "@type": "ProfessionalService", name: "Saasible", url: "https://saasible.in" },
+  areaServed: "Worldwide",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Saasible Growth Offers",
+    itemListElement: [
+      { "@type": "Offer", name: "Lifecycle Audit", priceCurrency: "USD", price: "400", url: "https://saasible.in/services#audit" },
+      { "@type": "Offer", name: "AI Growth Build (30 Days)", priceCurrency: "USD", price: "2500", url: "https://saasible.in/services#build" },
+      {
+        "@type": "Offer",
+        name: "Growth Retainer",
+        priceCurrency: "USD",
+        price: "1500",
+        url: "https://saasible.in/services#retainer",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: "1500", priceCurrency: "USD", unitCode: "MON" },
+      },
+    ],
+  },
+};
+
+const ctaLabel: Record<string, string> = {
+  audit: "Book Lifecycle Audit",
+  build: "Start AI Growth Build",
+  retainer: "Discuss Growth Retainer",
 };
 
 const services = [
@@ -86,40 +120,24 @@ const comparison = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={serviceSchema} />
+      <Breadcrumbs trail={[{ name: "Services", path: "/services" }]} />
       {/* ===== HERO ===== */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-surface border-b border-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/[0.03] via-transparent to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 relative text-center">
-          <motion.span
-            className="text-xs font-semibold uppercase tracking-widest text-accent mb-4 block"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={0}
-          >
+          <span className="animate-fade-in-up text-xs font-semibold uppercase tracking-widest text-accent mb-4 block">
             Services &amp; Pricing
-          </motion.span>
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={1}
-          >
+          </span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6">
             AI agents for the work.{" "}
             <span className="gradient-text">Human experience for the strategy.</span>
-          </motion.h1>
-          <motion.p
-            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-            variants={fade}
-            initial="hidden"
-            animate="visible"
-            custom={2}
-          >
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Three ways to work with Saasible. From a quick lifecycle audit to a full
             AI growth engine, built and running in 30 days. Priced in USD, with INR
             pricing for brands in India.
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -127,18 +145,9 @@ export default function ServicesPage() {
       <section className="py-24">
         <div className="max-w-5xl mx-auto px-6 flex flex-col gap-12">
           {services.map((svc, i) => (
-            <motion.div
-              key={svc.id}
-              id={svc.id}
-              className={`rounded-2xl border ${
+            <Reveal key={svc.id} id={svc.id} className={`rounded-2xl border ${
                 svc.featured ? "border-accent/50 bg-surface/50" : "border-border bg-card"
-              } p-8 md:p-12 relative`}
-              variants={fade}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              custom={i}
-            >
+              } p-8 md:p-12 relative`} custom={i}>
               {svc.featured && (
                 <div className="absolute top-6 right-6 px-3 py-1 bg-accent/10 text-accent text-xs font-bold uppercase tracking-wider rounded-full border border-accent/20">
                   Most Popular
@@ -172,7 +181,7 @@ export default function ServicesPage() {
                     href={`/book?service=${svc.id}`}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-foreground text-background font-semibold text-sm hover:opacity-90 transition-opacity w-full justify-center md:w-auto"
                   >
-                    Get Started <ArrowRight size={16} />
+                    {ctaLabel[svc.id] ?? "Get Started"} <ArrowRight size={16} />
                   </Link>
                 </div>
 
@@ -190,7 +199,7 @@ export default function ServicesPage() {
                   </ul>
                 </div>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -198,25 +207,13 @@ export default function ServicesPage() {
       {/* ===== COMPARISON ===== */}
       <section className="py-24 bg-surface border-y border-border">
         <div className="max-w-5xl mx-auto px-6">
-          <motion.div
-            className="text-center mb-16"
-            variants={fade}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
+          <Reveal className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">How we compare, honestly</h2>
             <p className="text-muted-foreground">Saasible vs hiring an in-house lifecycle lead vs a generic AI agency.</p>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            className="overflow-x-auto"
-            variants={fade}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            custom={1}
-          >
+          <Reveal className="overflow-x-auto"
+            custom={1}>
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-border">
@@ -249,23 +246,40 @@ export default function ServicesPage() {
                 </tr>
               </tbody>
             </table>
-          </motion.div>
+            <p className="mt-6 text-xs text-muted-foreground leading-relaxed max-w-3xl">
+              <span className="font-semibold text-foreground">How we compared:</span> each row
+              looks at what you get on day one, who does the strategic work, market and
+              compliance coverage, and cost to start. Costs reflect typical market rates for
+              an in-house lifecycle hire and a generic AI agency retainer, as of November
+              2026. Your own quotes may differ.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* ===== CTA ===== */}
       <section className="py-24">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <motion.div
-            variants={fade}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
+          <Reveal>
             <h2 className="text-3xl font-bold mb-5">Not sure which tier is right?</h2>
             <p className="text-muted-foreground leading-relaxed mb-8 max-w-lg mx-auto">
               Book a free 30-minute lifecycle call. We look at your funnel and your market,
               then recommend the right engagement. No pitch, no pressure.
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-lg mx-auto">
+              Want to do the maths first? Here is how to{" "}
+              <Link href="/blog/how-to-calculate-whatsapp-business-roi" className="text-foreground underline underline-offset-4 hover:opacity-80">
+                calculate WhatsApp Business ROI
+              </Link>
+              , how to track an{" "}
+              <Link href="/blog/messaging-health-score-framework" className="text-foreground underline underline-offset-4 hover:opacity-80">
+                enterprise messaging health score
+              </Link>
+              , and what a good{" "}
+              <Link href="/blog/after-the-sale" className="text-foreground underline underline-offset-4 hover:opacity-80">
+                post-purchase lifecycle journey
+              </Link>{" "}
+              looks like.
             </p>
             <Link
               href="/book"
@@ -273,7 +287,7 @@ export default function ServicesPage() {
             >
               Book a Free Lifecycle Call <ArrowRight size={16} />
             </Link>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </>
